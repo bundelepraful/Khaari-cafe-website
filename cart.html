@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Cart Billing</title>
+
+   <style>
+
+
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial;
+    }
+
+    body{
+        background:#f4f4f4;
+      }
+
+    .container{
+        width:90%;
+        max-width:800px;
+        margin:50px auto;
+        background:white;
+        padding:30px;
+        border-radius:15px;
+        box-shadow:0 8px 20px rgba(0,0,0,0.2);
+      }
+
+      h1{
+         text-align:center;
+         margin-bottom:30px;
+         color:#ff9800;
+      }
+
+      table{
+         width:100%;
+         border-collapse:collapse;
+      }
+
+      table th,
+      table td{
+         border:1px solid #ddd;
+         padding:14px;
+         text-align:center;
+      }
+
+      table th{
+         background:#ff9800;
+         color:white;
+      }
+
+      .total{
+         text-align:right;
+         margin-top:25px;
+         font-size:24px;
+         font-weight:bold;
+      }
+
+      /* Remove Button */
+
+    .remove-btn{
+        background:grey;
+        color:white;
+        border: none;
+        width:35px;
+        height:35px;
+        border-radius:50px;
+        font-size:20px;
+        
+    }
+    /* Return To Menu Button */
+
+.back-btn{
+   text-align:left;
+   margin-top:12px;
+   padding:10px;
+   background:#333;
+   color:white;
+   text-decoration:none;
+   border-radius:8px;
+   font-size:15px;
+}
+
+.back-btn:hover{
+   background:#111;
+}
+
+    
+
+    .btn{
+        width:100%;
+        padding:14px;
+        background:#ff9800;
+        color:white;
+        border:none;
+        margin-top:25px;
+        font-size:18px;
+        border-radius:8px;
+        cursor:pointer;
+    }
+
+    .btn:hover{
+         background:#e68900;
+      }
+
+      @media(max-width:768px){
+
+         table{
+            font-size:14px;
+         }
+
+         .total{
+            font-size:20px;
+         }
+      }
+
+   </style>
+
+</head>
+<body>
+
+   <div class="container">
+
+      <h1>🛒 Your Cart</h1>
+
+      <table>
+
+         <thead>
+
+            <tr>
+               <th>Food Item</th>
+               <th>Price</th>
+               <th>Remove</th>
+            </tr>
+
+         </thead>
+
+         <tbody id="cart-items">
+
+         </tbody>
+
+      </table>
+
+      <div class="total" id="total">
+         Total: ₹0
+      </div>
+
+      <!-- Add This Button Below Proceed to Payment Button -->
+
+<a href="project.html" class="back-btn">
+
+   Edit to Menu
+</a>
+
+      <button class="btn">
+         Proceed to Payment
+      </button>
+
+   </div>
+
+
+<script>
+
+   let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+   let cartItems = document.getElementById("cart-items");
+
+   function displayCart(){
+
+      cartItems.innerHTML = "";
+
+      let total = 0;
+
+      cart.forEach((item,index) => {
+
+         total += item.price;
+
+         cartItems.innerHTML += `
+
+            <tr>
+               <td>${item.name}</td>
+
+               <td>₹${item.price}</td>
+
+               <td>
+                  <button class="remove-btn"
+                  onclick="removeItem(${index})">
+                     -
+                  </button>
+               </td>
+            </tr>
+
+         `;
+      });
+
+      document.getElementById("total").innerText =
+      "Total: ₹" + total;
+   }
+
+   function removeItem(index){
+
+      cart.splice(index,1);
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      displayCart();
+   }
+
+   displayCart();
+
+</script>
+
+</body>
+</html>

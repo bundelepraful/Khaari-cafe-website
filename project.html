@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<link rel="stylesheet" type="text/css" href="./CSS.css">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kharri pizza</title>
+</head>
+
+<body>
+
+  <!--javaScript-->
+  <script>
+
+
+   let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+   document.getElementById("cart-count").innerText = cart.length;
+
+   function addToCart(name, price){
+
+      cart.push({
+         name:name,
+         price:price
+      });
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      document.getElementById("cart-count").innerText = cart.length;
+
+      alert(name + " added to cart!");
+   }
+
+</script>
+
+  <!-- Header/Navbar      -->
+  <header>
+
+    <nav>
+      <div class="logo">Khaari </div>
+
+      <!-- for right corner Navbar.     -->
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li>
+          <a href="cart.html">
+            Cart 🛒 <span id="cart-count">0</span>
+          </a>
+      </li>
+    </ul>
+    </nav>
+
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Experience Authentic Flavors</h1>
+      <p>
+        Enjoy delicious dishes made with fresh ingredients and rich spices.
+      </p>
+
+    </div>
+  </section>
+
+
+    <!---menu section-->
+<section class="menu" id="menu">
+
+   <h2 class="section-title">Menu Section</h2>
+
+   <div class="menu-container">
+
+      <!-- Fast Food -->
+      <div class="menu-card">
+
+         <img src="Pizza.png"
+              alt="Pizza">
+
+         <div class="menu-content">
+
+            <h3>🍕 Pizza</h3>
+            <p>Cheesy loaded pizza with fresh toppings.</p>
+
+            <div class="price-cart">
+               <span>₹299</span>
+
+               <button onclick="addToCart('Pizza',299)">
+                  Add to Cart
+               </button>
+            </div>
+
+         </div>
+
+      </div>
+
+      <!-- Burger -->
+      <div class="menu-card">
+
+         <img src="Burger.png"
+              alt="Burger">
+
+         <div class="menu-content">
+
+            <h3>🍔 Burger</h3>
+            <p>Crispy burger with cheese and fresh veggies.</p>
+
+            <div class="price-cart">
+               <span>₹199</span>
+
+               <button onclick="addToCart('Burger',199)">
+                  Add to Cart
+               </button>
+            </div>
+
+         </div>
+
+      </div>
+
+      <!-- French Fries -->
+      <div class="menu-card">
+
+         <img src="French.png"
+              alt="French Fries">
+
+         <div class="menu-content">
+
+            <h3>🍟 French Fries</h3>
+            <p>Golden crispy fries with spicy seasoning.</p>
+
+            <div class="price-cart">
+               <span>₹149</span>
+
+               <button onclick="addToCart('French Fries',149)">
+                  Add to Cart
+               </button>
+            </div>
+
+         </div>
+
+      </div>
+
+      <!-- Coffee -->
+      <div class="menu-card">
+
+         <img src="Cappuccino.png"
+              alt="Coffee">
+
+         <div class="menu-content">
+
+            <h3>☕ Hot Coffee</h3>
+            <p>Freshly brewed hot coffee for coffee lovers.</p>
+
+            <div class="price-cart">
+               <span>₹99</span>
+
+               <button onclick="addToCart('Hot Coffee',99)">
+                  Add to Cart
+               </button>
+            </div>
+
+         </div>
+
+      </div>
+
+      <!-- Cold Coffee -->
+      <div class="menu-card">
+
+         <img src="Coldcoffee.png"
+              alt="Cold Coffee">
+
+         <div class="menu-content">
+
+            <h3>🥤 Cold Coffee</h3>
+            <p>Refreshing creamy cold coffee with ice cream.</p>
+
+            <div class="price-cart">
+               <span>₹149</span>
+
+               <button onclick="addToCart('Cold Coffee',149)">
+                  Add to Cart
+               </button>
+            </div>
+
+         </div>
+
+      </div>
+
+      <!-- Pasta -->
+      <div class="menu-card">
+
+         <img src="Pasta.png"
+              alt="Pasta">
+
+         <div class="menu-content">
+
+            <h3>🍝 Red Sauce Pasta</h3>
+            <p>Creamy white sauce pasta with extra cheese.</p>
+
+            <div class="price-cart">
+               <span>₹249</span>
+
+               <button onclick="addToCart('White Sauce Pasta',249)">
+                  Add to Cart
+               </button>
+            </div>
+
+         </div>
+
+      </div>
+
+   </div>
+
+</section>
+
+  <!-- About Us -->
+  <section class="about" id="about">
+    <div class="about-container">
+
+      <div class="about-text">
+        <h2>About Us</h2>
+
+        <p>
+          Khaari is a modern restaurant offering a classical vibes and perfect blend of
+          traditional and contemporary cuisine. Our chefs use fresh ingredients
+          and authentic spices to create unforgettable dining experiences for
+          our customers.
+        </p>
+      </div>
+
+      <img src="cafeBg2.png"
+           alt="Cafe">
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <form>
+      <input type="text" placeholder="Enter your name" required>
+
+      <input type="email" placeholder="Enter your email" required>
+
+      <textarea rows="5" placeholder="Enter your message"></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+
+    <div class="social">
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+    </div>
+
+    <p>© 2026 Khaari. All Rights Reserved.</p>
+
+  </footer>
+
+</body>
+</html>
